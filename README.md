@@ -11,3 +11,15 @@ npx @farryq/webhooklint src/ --sarif > webhooklint.sarif
 
 ## License
 MIT
+
+## CI Baseline Diffing & PR Markdown (v0.2.0)
+
+```bash
+# Snapshot existing findings once
+npx @farryq/webhooklint . --save-baseline .webhooklint-baseline.json
+
+# Fail PRs only on newly introduced issues + emit Markdown summary
+npx @farryq/webhooklint . --baseline .webhooklint-baseline.json --fail-on high --markdown
+```
+
+Supports optional `.webhooklintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
