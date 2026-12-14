@@ -1,0 +1,19 @@
+{
+  "name": "@farryq/webhooklint",
+  "version": "0.1.0",
+  "description": "Zero-dependency local Webhook handler & signature security auditor — catches missing HMAC verification, non-timing-safe comparisons, weak MD5/SHA1 HMACs, parsed-body verification & hardcoded whsec_ secrets in CI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": { "type": "git", "url": "https://github.com/farryq/webhooklint.git" },
+  "homepage": "https://github.com/farryq/webhooklint#readme",
+  "bugs": { "url": "https://github.com/farryq/webhooklint/issues" },
+  "keywords": ["webhook", "hmac", "stripe", "github-webhooks", "security", "devsecops", "sarif", "linter", "cli"],
+  "bin": { "webhooklint": "./dist/cli.js" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18.0.0" },
+  "scripts": { "build": "tsup", "typecheck": "tsc --noEmit", "test": "vitest run" },
+  "devDependencies": { "@types/node": "^22.10.2", "tsup": "^8.3.5", "typescript": "^5.7.2", "vitest": "^3.0.4" }
+}
