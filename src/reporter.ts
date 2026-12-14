@@ -41,7 +41,7 @@ export function renderSarif(report: AuditReport): string {
           tool: {
             driver: {
               name: "webhooklint",
-              version: "0.2.0",
+              version: "0.3.0",
               informationUri: "https://github.com/farryq/webhooklint",
             },
           },

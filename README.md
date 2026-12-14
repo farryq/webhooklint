@@ -23,3 +23,20 @@ npx @farryq/webhooklint . --baseline .webhooklint-baseline.json --fail-on high -
 ```
 
 Supports optional `.webhooklintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
+
+## Inline Suppression & GitHub Action (v0.3.0)
+
+Silence vetted exceptions right at the line of code:
+```text
+// webhooklint-disable-next-line RULE_ID
+# webhooklint-disable-line
+```
+
+Write reports cleanly to disk with `--output report.sarif`, or use directly in GitHub Actions:
+```yaml
+- uses: farryq/webhooklint@v0.3.0
+  with:
+    path: .
+    fail-on: high
+    sarif-file: webhooklint.sarif
+```
