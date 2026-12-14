@@ -1,6 +1,6 @@
 {
   "name": "@farryq/webhooklint",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Zero-dependency local Webhook handler & signature security auditor — catches missing HMAC verification, non-timing-safe comparisons, weak MD5/SHA1 HMACs, parsed-body verification & hardcoded whsec_ secrets in CI.",
   "type": "module",
   "license": "MIT",
