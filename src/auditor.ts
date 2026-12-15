@@ -113,6 +113,17 @@ export function lintWebhookSource(content: string, fileLabel = "webhook.ts"): Fi
     });
   }
 
+  if (isWebhookFile && !/idempoten|event\.id|deliveryId|x-github-delivery|svix-id|dedup/i.test(content)) {
+    findings.push({
+      file: fileLabel,
+      line: 1,
+      rule: "WHK007-MISSING-IDEMPOTENCY-CHECK",
+      severity: "medium",
+      message: "Webhook handler lacks event.id / delivery-id idempotency check (at-least-once retries can cause duplicate side effects).",
+      fix: "Store processed event.id / x-github-delivery keys in a unique-indexed store and skip duplicates.",
+    });
+  }
+
   return findings;
 }
 
